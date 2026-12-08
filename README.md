@@ -7,7 +7,7 @@
 <!-- Replace the src path below with your actual uploaded GIF URL or local repo path -->
 <img src="FLEXploDIA_Final.gif" alt="FLEXploDIA Interface Demo" width="700" style="margin-top: 15px; margin-bottom: 25px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.2);">
 
-[![Try it online](https://img.shields.io/badge/Try%20it-online-blue)](https://flexplodia.flexiverse.space/) [![Desktop version](https://img.shields.io/badge/Desktop-download-brightgreen)](https://github.com/DeepHMS/FLEXploDIA)
+[![Try it online](https://img.shields.io/badge/Try%20it-online-blue)](https://flexplodia.flexiverse.space/) [![Preprint](https://img.shields.io/badge/Preprint-bioRxiv-b31b1b)](https://www.biorxiv.org/content/10.64898/2026.12.03.770569v1.full.pdf) [![Tutorial](https://img.shields.io/badge/Tutorial-PDF-orange)](https://github.com/DeepHMS/FLEXploDIA/blob/main/docs/FLEXploDIA_Tutorial.pdf) [![Desktop version](https://img.shields.io/badge/Desktop-coming%20soon-lightgrey)](https://github.com/DeepHMS/FLEXploDIA)
 
 </div>
 
@@ -16,6 +16,10 @@
 ## Click the link below to access **▶ [FLEXploDIA v1.4](https://deepbiswas-flexplodia.hf.space/)**
 
 No installation, nothing to configure — open the link and upload a library.
+
+- 📄 **Preprint:** the FLEXploDIA preprint is available on [bioRxiv](https://www.biorxiv.org/content/10.64898/2026.12.03.770569v1.full.pdf).
+- 📘 **Tutorial:** a step-by-step guide is available as a [PDF](https://github.com/DeepHMS/FLEXploDIA/blob/main/docs/FLEXploDIA_Tutorial.pdf).
+- 💻 **Desktop version:** the desktop version will be released soon.
 
 ## What FLEXploDIA does
 
@@ -35,15 +39,15 @@ Load a spectral library and see what is actually in it. **Eleven interactive vie
 ### 🧰 Library Editor
 
 Everything that prepares a library before it is explored or validated, divided into three sub-tabs:
-* **Library Optimizer:** Takes a library from any supported search engine, keeps the rows that name a protein, splits every protein group so each row carries exactly one UniProt ID and one gene, and matches those identifiers against the FASTA the search used (identifier to identifier, never by sequence). It returns the mapped library as a `.tsv` plus a **status file** that accounts for every single row of the source, so a protein count can always be read alongside how many rows never had an accession at all. 
-* **Library Extractor:** Pulls a focused sub-library out of a large one: strip chosen modifications, then keep or remove selected proteins with their related isoforms detected for you. 
-* **Library Merger:** Combines two libraries into one, aligning columns that differ between them and optionally removing duplicate precursors. 
+* **Library Optimizer:** Takes a library from any supported search engine, keeps the rows that name a protein, splits every protein group so each row carries exactly one UniProt ID and one gene, and matches those identifiers against the FASTA the search used (identifier to identifier, never by sequence). It returns the mapped library as a `.tsv` plus a **status file** that accounts for every single row of the source, so a protein count can always be read alongside how many rows never had an accession at all. Without a FASTA, **Convert only** brings a library into the common column layout; an optional **Check peptides** step reads the FASTA sequences and flags peptides that do not occur in the protein they claim.
+* **Library Extractor:** Pulls a focused sub-library out of a large one: strip chosen modifications, then keep or remove selected proteins — picked one by one, or pasted or uploaded as a list of accessions or gene names — with their related isoforms detected for you.
+* **Library Merger:** Combines two libraries into one, aligning columns that differ between them and optionally removing duplicate precursors.
 
 *All three modules stream from disk rather than loading the library into memory, and report a live row count while they work.*
 
 ### 🔬 Prot./Pep. Cloud Viz.
 
-Zoom in on a single protein and see every peptidoform it contributes, plotted in ion-mobility × *m/z* space against the background cloud of the whole library. Colour the map by **modification**, by **missed cleavages**, or by **density** to see how a PTM or an incomplete digest redistributes precursors across the acquisition space. Selecting a peptidoform draws its fragment-ion fingerprint, with b ions numbered from the N-terminus and y ions from the C-terminus so each column of the plot is one backbone cleavage seen from both ends. Sequence coverage is rendered residue by residue from a FASTA, and an existing PASEF window file can be overlaid to check whether the peptidoforms you care about actually fall inside the windows. The full precursor table and the peptidoform table are both downloadable as `.tsv`.
+Zoom in on a single protein and see every peptidoform it contributes, plotted in ion-mobility × *m/z* space against the background cloud of the whole library. Unmodified peptidoforms are drawn as circles, singly modified ones as diamonds in their modification's colour from the Modification Table, and multiply modified ones in a colour of their own; the status log summarises the protein's charge states, modifications and missed cleavages. Filter the list by PTM, or type a peptide sequence to select every modification and charge state of it at once. Selecting a peptidoform draws its fragment-ion fingerprint, with b ions numbered from the N-terminus and y ions from the C-terminus so each column of the plot is one backbone cleavage seen from both ends. Sequence coverage is rendered residue by residue from a FASTA, and an existing PASEF window file can be overlaid to check whether the peptidoforms you care about actually fall inside the windows. The full precursor table and the peptidoform table are both downloadable as `.tsv`.
 
 <div align="center">
 <img src="FLEXploDIA_02.png" alt="Protein/Peptide Cloud Visualization" width="800" style="margin-top: 15px; margin-bottom: 25px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.2);">
@@ -51,18 +55,21 @@ Zoom in on a single protein and see every peptidoform it contributes, plotted in
 
 ### ⚙️ Method Developer
 
-Design a dia-PASEF acquisition scheme against the ion distribution of a real library rather than a generic grid. FLEXploDIA supports both **Slice-PASEF** and **Diagonal-PASEF**: you set the frame and window parameters, and the scheme is drawn directly over the library's precursor cloud so you can see which regions are covered and which are being wasted on empty space. **Coverage is scored as you adjust**, so the trade-off between window width, cycle time, and the fraction of precursors captured is visible while you are making it. Finished methods export as a `.zip` of ready-to-use method files, with a summary `.csv` describing the window layout.
+Design a dia-PASEF acquisition scheme against the ion distribution of a real library rather than a generic grid. FLEXploDIA supports both **Slice-PASEF** and **Diagonal-PASEF**: you set the window parameters, and the scheme is drawn directly over the library's precursor cloud so you can see which regions are covered and which are being wasted on empty space. **Every method is scored for coverage** — the share of the library's precursors its windows isolate — and the diagonal corridor reports how many precursors fall inside it while you position it, so the trade-off between narrower windows, more windows per frame and the fraction of precursors captured is visible while you are making it. Diagonal-PASEF offers fixed-width windows or density-based variable widths, with a series of alternative methods and a manual width editor. Methods export as Bruker method files (`.txt`): a Slice method on its own or in a `.zip` with an interactive plot, and a Diagonal series as a `.zip` of the selected methods with a summary `.csv` describing the window layout.
 
 ### 🧪 PASEF Validator
 
-Close the loop: compare the DDA library a method was designed from against the DIA-NN library the acquisition actually produced. Supply both libraries, the FASTA common to them, and the PASEF method file, then pick a protein and see its peptidoforms classified as present in both, **DDA only**, or **DIA only** — the DDA-only entries being precisely what the acquisition failed to deliver. Each peptidoform can be inspected with the DDA and DIA fragment fingerprints side by side, so a precursor that was detected but poorly fragmented is distinguishable from one that was missed outright. A PTM filter narrows the comparison to modified forms, and the full protein-by-protein comparison table downloads as a `.tsv`.
+Close the loop: compare the DDA library a method was designed from against the DIA-NN library the acquisition actually produced. Supply both libraries, the FASTA common to them, and the PASEF method file, then pick a protein and see its peptidoforms classified as present in both, **DDA only**, or **DIA only** — the DDA-only entries being precisely what the acquisition failed to deliver. Each peptidoform can be inspected with the DDA and DIA fragment fingerprints side by side, so a precursor that was detected but poorly fragmented is distinguishable from one that was missed outright. A PTM filter narrows the comparison to modified forms, and the comparison table for the selected peptidoforms downloads as a `.tsv`. Both libraries are read as `.tsv`; a DIA-NN `report-lib.parquet` has to be converted first in the Library Extractor, which needs the desktop version (coming soon).
 
 <div align="center">
 <img src="FLEXploDIA_03.png" alt="PASEF Validator View" width="800" style="margin-top: 15px; margin-bottom: 25px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.2);">
 </div>
 
 Two app-wide panels sit above the tabs: an editable **Modification Table** (UniMod names and
-plot colours, used consistently everywhere) and an **Abbreviations** reference.
+plot colours, used consistently everywhere during your session) and a **Charge-State Filter**
+that leaves chosen precursor charge states (for example +1) out of every module. The top bar
+holds a **Glossary** of the terms used across the app, a **plot font** control, and links to
+GitHub and the tutorial.
 
 > ### ⚠️ The online version is for small libraries only
 >
@@ -70,24 +77,24 @@ plot colours, used consistently everywhere) and an **Abbreviations** reference.
 > exploring modest spectral libraries and trying the tool out — not for processing real
 > experiment datasets.
 >
-> | | Online version | Desktop version |
+> | | Online version | Desktop version (coming soon) |
 > |---|---|---|
 > | **Library size limit** | **50 MB** (larger uploads are refused) | no limit |
 > | **DIA-NN `report-lib.parquet`** | **not supported** | fully supported |
 > | **Speed** | shared CPU, slower | full speed on your own machine |
 > | **Your data** | uploaded to a shared public server | never leaves your machine |
 >
-> **If you work with real datasets, large libraries, or `.parquet` files, use the desktop
-> version.** It installs on your own PC, has no size limit, is considerably faster, and keeps
-> your unpublished data local. See [Installation](#installation-desktop-version) below.
+> **The desktop version will be released soon.** It is the right choice for real datasets,
+> large libraries and `.parquet` files: it installs on your own PC, has no size limit, is
+> considerably faster, and keeps your unpublished data local.
 
 ### Why `.parquet` is blocked online
 
 A DIA-NN `report-lib.parquet` is small on disk but enormous once opened — a 69 MB file holds
 around **3.7 million fragment rows**. Converting it writes hundreds of megabytes of text and
 holds a decoded copy in memory while doing so. That does not fit in a shared container, so the
-Library Optimizer and Library Extractor refuse `.parquet` online and point you here instead.
-The desktop version converts the same file in about a minute.
+Library Optimizer and Library Extractor refuse `.parquet` online. The desktop version, which
+will be released soon, converts the same file in about a minute.
 
 ---
 
@@ -97,63 +104,12 @@ The desktop version converts the same file in about a minute.
 |---|---|---|
 | **FragPipe / MSFragger** `.tsv` | ✅ | The reference layout. Works everywhere without conversion. |
 | **DIA-NN** library `.tsv` | ✅ | Convert in the Library Optimizer for full plot support. |
-| **DIA-NN** `report-lib.parquet` | ✅ desktop only | Converted to `.tsv` in the Optimizer. Requires `pyarrow`. |
+| **DIA-NN** `report-lib.parquet` | ✅ desktop version (coming soon) | Converted to `.tsv` in the Library Optimizer or Library Extractor. Requires `pyarrow`. |
 | **Bruker ProteoScape** `.tsv` / `.csv` | ✅ | Convert in the Library Optimizer for full plot support. |
 
 A library that has not been through the Library Optimizer may be missing columns some plots
 need — most often a retention-time column. The Explorer draws what the library supports and
 names the axis according to the scale the data is actually on.
-
----
-
-## Installation (desktop version)
-
-**Requirements:** Python **3.10 or newer** on Windows, macOS or Linux.
-
-```bash
-# 1. Get the code
-git clone https://github.com/DeepHMS/FLEXploDIA.git
-cd FLEXploDIA
-
-# 2. Create an isolated environment
-python -m venv venv
-
-#    Windows
-venv\Scripts\activate
-#    macOS / Linux
-source venv/bin/activate
-
-# 3. Install the dependencies
-pip install -r requirements.txt
-
-# 4. Run it
-python app.py
-```
-
-The app starts a local web server and prints a URL — by default
-**http://127.0.0.1:7860**. Open it in your browser. Everything runs on your own machine;
-nothing is uploaded anywhere.
-
-To stop it, press `Ctrl+C` in the terminal.
-
-### Dependencies
-
-```
-gradio
-pandas
-numpy
-plotly
-scipy
-pyarrow      # only needed to read DIA-NN .parquet libraries
-```
-
-### Notes
-
-- **`pyarrow` is required for `.parquet`.** Without it, every other format still works and
-  the app says what to install if you open a `.parquet`.
-- **No upload size limit locally.** The desktop build deliberately removes the ceiling the
-  online version has, so multi-gigabyte libraries load.
-- **First launch may take a few seconds** while Gradio starts.
 
 ---
 
@@ -190,14 +146,14 @@ a representative sample so they stay responsive on large libraries.
 ### 3. Extract a focused sub-library
 
 **Library Editor → Library Extractor** — load a library, optionally strip chosen
-modifications, then keep or remove selected proteins (with related isoforms detected for you)
-and export the result.
+modifications, then keep or remove selected proteins (picked one by one or added as a list,
+with related isoforms detected for you) and export the result.
 
 ### 4. Design a PASEF method
 
 **Method Developer** — load a library, choose Slice-PASEF or Diagonal-PASEF, tune the window
-scheme against the real ion distribution, and export the method files as a `.zip` with a
-coverage summary.
+scheme against the real ion distribution, and export the method files with their coverage
+summary.
 
 ### 5. Validate an acquisition
 
@@ -258,8 +214,8 @@ can read.
 
 ## Performance
 
-Measured on a DIA-NN `report-lib.parquet` of **3,721,046 fragment rows** with a
-**40,000-entry FASTA**, on a fast SSD:
+Measured with the desktop version on a DIA-NN `report-lib.parquet` of **3,721,046 fragment
+rows** with a **40,000-entry FASTA**, on a fast SSD:
 
 | Step | Time |
 |---|---|
@@ -284,14 +240,15 @@ from a hang.
 
 ## Data and privacy
 
-**Desktop version** — everything stays on your machine. No library, FASTA or result is sent
-anywhere. The only outbound request FLEXploDIA makes is an optional UniProt lookup to fetch a
-protein sequence for the coverage view when you have not supplied a FASTA.
+**Desktop version (coming soon)** — everything stays on your machine. No library, FASTA or
+result is sent anywhere. The only outbound request FLEXploDIA makes is an optional UniProt
+lookup to fetch a protein sequence for the coverage view when you have not supplied a FASTA.
 
 **Online version** — uploads go to a public shared server. Files are held only in the
-container's temporary workspace and are wiped on every restart or sleep, so nothing is stored
-long-term — but the server is shared. **Do not upload unpublished or sensitive data to the
-online version.** Use the desktop build for anything confidential.
+container's temporary workspace and are deleted automatically after about 6 hours, and on every
+restart or sleep, so nothing is stored long-term — but the server is shared. **Do not upload
+unpublished or sensitive data to the online version.** Use the desktop version, once released,
+for anything confidential.
 
 ---
 
@@ -299,22 +256,23 @@ online version.** Use the desktop build for anything confidential.
 
 | Symptom | Cause and fix |
 |---|---|
-| `❌ This file is NNN MB. The online version accepts libraries up to 50 MB` | The online size ceiling. Use the desktop version. |
-| `.parquet libraries are not processed on the online version` | Expected online. Use the desktop version. |
-| `Reading .parquet needs the pyarrow package` | `pip install pyarrow` into the same environment. |
+| `❌ This file is NNN MB. The online version accepts libraries up to 50 MB` | The online size ceiling. Use the desktop version (coming soon). |
+| `.parquet libraries are not processed on the online version` | Expected online. Use the desktop version (coming soon). |
 | `This parquet is incomplete: it begins correctly but the end of the file is missing` | The upload was interrupted or the app was stopped mid-copy. The original is usually fine — upload again and let it finish. |
 | `This is not a parquet file` | A `.tsv`/`.csv` renamed `.parquet`. Switch the library type to the `.tsv` option. |
 | Retention-time plots are empty | The library carries no retention-time column. Run it through the Library Optimizer. |
 | Protein count differs from what you expected | It depends on the FASTA you map against — an isoform-bearing FASTA yields more proteins than a canonical-only one. The status file explains every row. |
-| Port 7860 already in use | An earlier run is still alive. Close it, or set `GRADIO_SERVER_PORT` to another port. |
 
 ---
 
 ## Citation
 
-<!-- TODO: replace with the paper or preprint once available. -->
-If FLEXploDIA is useful in your work, please cite this repository and the accompanying
-publication (details to follow).
+If FLEXploDIA is useful in your work, please cite the preprint:
+
+**FLEXploDIA** — preprint available on
+[bioRxiv](https://www.biorxiv.org/content/10.64898/2026.12.03.770569v1.full.pdf).
+
+<!-- Add the full reference (authors, title, year, DOI) here. -->
 
 ---
 
