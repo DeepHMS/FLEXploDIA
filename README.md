@@ -13,9 +13,11 @@
 
 ---
 
-## Click the link below to access **▶ [FLEXploDIA v1.4](https://flexplodia.flexiverse.space/)**
+## Click a link below to access FLEXploDIA v1.0.0
 
-If that link does not open on your hospital or institute network, use the backup link: **[deepbiswas-flexplodia.hf.space](https://deepbiswas-flexplodia.hf.space/)**
+**▶ [Main link: flexplodia.flexiverse.space](https://flexplodia.flexiverse.space/)**
+
+**▶ [Backup link: deepbiswas-flexplodia.hf.space](https://deepbiswas-flexplodia.hf.space/)** (use this if the main link does not open on your hospital or institute network)
 
 No installation, nothing to configure — open the link and upload a library.
 
