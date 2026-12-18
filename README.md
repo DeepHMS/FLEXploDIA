@@ -7,7 +7,7 @@
 <!-- Replace the src path below with your actual uploaded GIF URL or local repo path -->
 <img src="FLEXploDIA_Final.gif" alt="FLEXploDIA Interface Demo" width="700" style="margin-top: 15px; margin-bottom: 25px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.2);">
 
-[![Try it online](https://img.shields.io/badge/Try%20it-online-blue)](https://flexplodia.flexiverse.space/) [![Preprint](https://img.shields.io/badge/Preprint-bioRxiv-b31b1b)](https://www.biorxiv.org/content/10.64898/2026.12.03.770569v1.full.pdf) [![Tutorial](https://img.shields.io/badge/Tutorial-PDF-orange)](https://github.com/DeepHMS/FLEXploDIA/blob/main/docs/FLEXploDIA_Tutorial.pdf) [![Desktop version](https://img.shields.io/badge/Desktop-coming%20soon-lightgrey)](https://github.com/DeepHMS/FLEXploDIA)
+[![Try it online](https://img.shields.io/badge/Try%20it-online-blue)](https://flexplodia.flexiverse.space/) [![Preprint](https://img.shields.io/badge/Preprint-bioRxiv-b31b1b)](https://www.biorxiv.org/content/10.64898/2026.12.03.770569v1.full.pdf) [![Tutorial](https://img.shields.io/badge/Tutorial-PDF-orange)](https://github.com/DeepHMS/FLEXploDIA/blob/main/docs/FLEXploDIA_Tutorial.pdf) [![Desktop version](https://img.shields.io/badge/Desktop-Download%20for%20Windows-brightgreen)](https://deephms.github.io/FLEXploDIA/)
 
 </div>
 
@@ -19,7 +19,7 @@ No installation, nothing to configure — open the link and upload a library.
 
 - 📄 **Preprint:** the FLEXploDIA preprint is available on [bioRxiv](https://www.biorxiv.org/content/10.64898/2026.12.03.770569v1.full.pdf).
 - 📘 **Tutorial:** a step-by-step guide is available as a [PDF](https://github.com/DeepHMS/FLEXploDIA/blob/main/docs/FLEXploDIA_Tutorial.pdf).
-- 💻 **Desktop version:** the desktop version will be released soon.
+- 💻 **Desktop version:** download the Windows installer from the [FLEXploDIA download page](https://deephms.github.io/FLEXploDIA/). macOS and Linux versions are coming soon.
 
 ## What FLEXploDIA does
 
@@ -59,7 +59,7 @@ Design a dia-PASEF acquisition scheme against the ion distribution of a real lib
 
 ### 🧪 PASEF Validator
 
-Close the loop: compare the DDA library a method was designed from against the DIA-NN library the acquisition actually produced. Supply both libraries, the FASTA common to them, and the PASEF method file, then pick a protein and see its peptidoforms classified as present in both, **DDA only**, or **DIA only** — the DDA-only entries being precisely what the acquisition failed to deliver. Each peptidoform can be inspected with the DDA and DIA fragment fingerprints side by side, so a precursor that was detected but poorly fragmented is distinguishable from one that was missed outright. A PTM filter narrows the comparison to modified forms, and the comparison table for the selected peptidoforms downloads as a `.tsv`. Both libraries are read as `.tsv`; a DIA-NN `report-lib.parquet` has to be converted first in the Library Extractor, which needs the desktop version (coming soon).
+Close the loop: compare the DDA library a method was designed from against the DIA-NN library the acquisition actually produced. Supply both libraries, the FASTA common to them, and the PASEF method file, then pick a protein and see its peptidoforms classified as present in both, **DDA only**, or **DIA only** — the DDA-only entries being precisely what the acquisition failed to deliver. Each peptidoform can be inspected with the DDA and DIA fragment fingerprints side by side, so a precursor that was detected but poorly fragmented is distinguishable from one that was missed outright. A PTM filter narrows the comparison to modified forms, and the comparison table for the selected peptidoforms downloads as a `.tsv`. Both libraries are read as `.tsv`; a DIA-NN `report-lib.parquet` has to be converted first in the Library Extractor, which needs the desktop version.
 
 <div align="center">
 <img src="FLEXploDIA_03.png" alt="PASEF Validator View" width="800" style="margin-top: 15px; margin-bottom: 25px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.2);">
@@ -77,24 +77,48 @@ GitHub and the tutorial.
 > exploring modest spectral libraries and trying the tool out — not for processing real
 > experiment datasets.
 >
-> | | Online version | Desktop version (coming soon) |
+> | | Online version | Desktop version |
 > |---|---|---|
 > | **Library size limit** | **50 MB** (larger uploads are refused) | no limit |
 > | **DIA-NN `report-lib.parquet`** | **not supported** | fully supported |
 > | **Speed** | shared CPU, slower | full speed on your own machine |
 > | **Your data** | uploaded to a shared public server | never leaves your machine |
 >
-> **The desktop version will be released soon.** It is the right choice for real datasets,
-> large libraries and `.parquet` files: it installs on your own PC, has no size limit, is
-> considerably faster, and keeps your unpublished data local.
+> **The desktop version is available for Windows: [download it here](https://deephms.github.io/FLEXploDIA/).** It is the right
+> choice for real datasets, large libraries and `.parquet` files: it installs on your own PC, has
+> no size limit, is considerably faster, and keeps your unpublished data local. macOS and Linux
+> versions are coming soon.
+
+## Desktop version
+
+### Download and install (Windows 10 and 11, 64-bit)
+
+1. Go to the **[FLEXploDIA download page](https://deephms.github.io/FLEXploDIA/)**, enter your name, email and institution or
+   company, and click **Download for Windows**.
+2. Double-click **FLEXploDIA-Setup-1.0.0.exe**, then click **Next**, **Install** and **Finish**.
+   No administrator rights and no Python installation are needed.
+3. FLEXploDIA opens in your web browser. Later, start it from the desktop icon or the Start menu.
+
+Keep the small FLEXploDIA window open while you work. Close it, or click **Quit FLEXploDIA** at
+the top of the page, to stop the program.
+
+**System requirements:** Windows 10 or 11 (64-bit), 8 GB RAM (16 GB recommended for very large
+libraries), 2 GB free disk space, and a current web browser (Chrome, Edge or Firefox).
+
+> **If Windows shows "Windows protected your PC",** click **More info**, then **Run anyway**.
+> On hospital or company computers, security software may block new programs without a message.
+> In that case ask your IT team to allow the installer; the download page lists the file's
+> details (SHA-256 hash, install location, network use) for them.
+
+macOS and Linux versions are coming soon.
 
 ### Why `.parquet` is blocked online
 
 A DIA-NN `report-lib.parquet` is small on disk but enormous once opened — a 69 MB file holds
 around **3.7 million fragment rows**. Converting it writes hundreds of megabytes of text and
 holds a decoded copy in memory while doing so. That does not fit in a shared container, so the
-Library Optimizer and Library Extractor refuse `.parquet` online. The desktop version, which
-will be released soon, converts the same file in about a minute.
+Library Optimizer and Library Extractor refuse `.parquet` online. The desktop version converts
+the same file in about a minute.
 
 ---
 
@@ -104,7 +128,7 @@ will be released soon, converts the same file in about a minute.
 |---|---|---|
 | **FragPipe / MSFragger** `.tsv` | ✅ | The reference layout. Works everywhere without conversion. |
 | **DIA-NN** library `.tsv` | ✅ | Convert in the Library Optimizer for full plot support. |
-| **DIA-NN** `report-lib.parquet` | ✅ desktop version (coming soon) | Converted to `.tsv` in the Library Optimizer or Library Extractor. Requires `pyarrow`. |
+| **DIA-NN** `report-lib.parquet` | ✅ desktop version | Converted to `.tsv` in the Library Optimizer or Library Extractor. Requires `pyarrow`. |
 | **Bruker ProteoScape** `.tsv` / `.csv` | ✅ | Convert in the Library Optimizer for full plot support. |
 
 A library that has not been through the Library Optimizer may be missing columns some plots
@@ -240,15 +264,15 @@ from a hang.
 
 ## Data and privacy
 
-**Desktop version (coming soon)** — everything stays on your machine. No library, FASTA or
+**Desktop version:** everything stays on your machine. No library, FASTA or
 result is sent anywhere. The only outbound request FLEXploDIA makes is an optional UniProt
 lookup to fetch a protein sequence for the coverage view when you have not supplied a FASTA.
 
 **Online version** — uploads go to a public shared server. Files are held only in the
 container's temporary workspace and are deleted automatically after about 6 hours, and on every
 restart or sleep, so nothing is stored long-term — but the server is shared. **Do not upload
-unpublished or sensitive data to the online version.** Use the desktop version, once released,
-for anything confidential.
+unpublished or sensitive data to the online version.** Use the [desktop version](https://deephms.github.io/FLEXploDIA/) for
+anything confidential.
 
 ---
 
@@ -256,11 +280,12 @@ for anything confidential.
 
 | Symptom | Cause and fix |
 |---|---|
-| `❌ This file is NNN MB. The online version accepts libraries up to 50 MB` | The online size ceiling. Use the desktop version (coming soon). |
-| `.parquet libraries are not processed on the online version` | Expected online. Use the desktop version (coming soon). |
+| `❌ This file is NNN MB. The online version accepts libraries up to 50 MB` | The online size ceiling. Use the [desktop version](https://deephms.github.io/FLEXploDIA/). |
+| `.parquet libraries are not processed on the online version` | Expected online. Use the [desktop version](https://deephms.github.io/FLEXploDIA/). |
 | `This parquet is incomplete: it begins correctly but the end of the file is missing` | The upload was interrupted or the app was stopped mid-copy. The original is usually fine — upload again and let it finish. |
 | `This is not a parquet file` | A `.tsv`/`.csv` renamed `.parquet`. Switch the library type to the `.tsv` option. |
 | Retention-time plots are empty | The library carries no retention-time column. Run it through the Library Optimizer. |
+| The desktop installer does nothing when double-clicked | Security software on managed computers can block new programs silently. Ask your IT team to allow the file (details on the [download page](https://deephms.github.io/FLEXploDIA/)). |
 | Protein count differs from what you expected | It depends on the FASTA you map against — an isoform-bearing FASTA yields more proteins than a canonical-only one. The status file explains every row. |
 
 ---
