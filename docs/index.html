@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FLEXploDIA: Download</title>
+<meta name="description" content="FLEXploDIA desktop: peptidoform exploration of spectral libraries for protein-focused dia-PASEF method design and validation.">
+<link rel="icon" href="flexplodia.png">
+<style>
+  /* ---- EDIT HERE when you release a new version (also edit the hash below) ---- */
+  :root {
+    --navy: #0b1730; --blue: #006bb3; --red: #d00000; --ink: #0f172a; --muted: #475569;
+    --line: #e2e8f0; --soft: #f1f5f9; --ok: #047857;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+         color: var(--ink); background: #fff; line-height: 1.55; }
+  a { color: var(--blue); }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 0 24px; }
+  header { background: var(--navy); color: #fff; padding: 48px 0 40px; }
+  header .brand { display: flex; align-items: center; gap: 18px; }
+  header img { width: 72px; height: 72px; border-radius: 16px; background: #fff; padding: 6px; }
+  header h1 { margin: 0; font-size: 40px; letter-spacing: -0.5px; }
+  header h1 .a { color: #4db3ff; } header h1 .b { color: #ff4d4d; }
+  header p { margin: 14px 0 0; font-size: 18px; color: #cbd5e1; max-width: 720px; }
+  .card { border: 1px solid var(--line); border-radius: 14px; padding: 24px; margin: -28px 0 28px;
+          background: #fff; box-shadow: 0 6px 24px rgba(15, 23, 42, 0.08); }
+  .card h2 { margin: 0 0 4px; font-size: 22px; }
+  .meta { color: var(--muted); font-size: 14px; }
+  .btn { display: inline-block; margin: 16px 12px 4px 0; padding: 14px 22px; border-radius: 10px;
+         background: var(--blue); color: #fff; font-weight: 600; text-decoration: none; font-size: 17px; }
+  .btn:hover { background: #00558f; }
+  .btn.ghost { background: #fff; color: var(--blue); border: 1.5px solid var(--blue); }
+  .soon { display: inline-block; margin-top: 10px; font-size: 14px; color: var(--muted); }
+  h3 { font-size: 19px; margin: 32px 0 8px; }
+  ol, ul { padding-left: 22px; } li { margin: 4px 0; }
+  .note { background: #fff7ed; border-left: 4px solid #f59e0b; padding: 12px 16px; border-radius: 8px; font-size: 15px; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  td { padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  td:first-child { color: var(--muted); width: 34%; }
+  code { background: var(--soft); padding: 2px 6px; border-radius: 6px; font-size: 13.5px; word-break: break-all; }
+  form.reg { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; margin-top: 18px; }
+  form.reg label { display: flex; flex-direction: column; font-size: 14px; font-weight: 600; color: var(--ink); gap: 6px; }
+  form.reg input[type=text], form.reg input[type=email] { font: inherit; font-weight: 400; padding: 10px 12px;
+         border: 1px solid #cbd5e1; border-radius: 8px; }
+  form.reg input:focus { outline: 2px solid var(--blue); outline-offset: 1px; border-color: var(--blue); }
+  form.reg .full { grid-column: 1 / -1; }
+  form.reg .check { flex-direction: row; align-items: flex-start; gap: 10px; font-weight: 400; color: var(--muted); }
+  form.reg .check input { margin-top: 4px; }
+  form.reg button { justify-self: start; border: 0; cursor: pointer; }
+  form.reg .hp { position: absolute; left: -5000px; }
+  .msg { font-size: 14px; color: var(--muted); margin-top: 6px; }
+  #downloads { display: none; }
+  @media (max-width: 640px) { form.reg { grid-template-columns: 1fr; } }
+  footer { margin: 48px 0 0; padding: 24px 0 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <img src="flexplodia.png" alt="FLEXploDIA logo">
+      <h1><span class="a">FLEXplo</span><span class="b">DIA</span></h1>
+    </div>
+    <p>Peptidoform exploration of spectral libraries for protein-focused dia-PASEF method design and validation.
+       Runs on your own computer, opens in your web browser, and keeps your data local.</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="card">
+    <h2>Download FLEXploDIA for Windows</h2>
+    <div class="meta">Version 1.0.0 &middot; Windows 10 and 11, 64-bit &middot; about 127 MB</div>
+
+    <!-- Step 1: a short registration. The answers are saved to your Google Sheet. -->
+    <form class="reg" id="reg" novalidate>
+      <label>Name<input type="text" name="name" autocomplete="name" required maxlength="120"></label>
+      <label>Email<input type="email" name="email" autocomplete="email" required maxlength="160"></label>
+      <label>Institution<input type="text" name="institution" autocomplete="organization" maxlength="160"></label>
+      <label>Company<input type="text" name="company" maxlength="160"></label>
+      <label class="hp" aria-hidden="true">Leave empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+      <label class="check full"><input type="checkbox" name="consent" required>
+        I agree that my name, email and organisation are stored to keep a record of FLEXploDIA downloads and to contact me about updates.</label>
+      <button class="btn full" type="submit" id="regbtn">Continue to download</button>
+      <div class="msg full" id="msg">Please fill in your name, email and an institution or company.</div>
+    </form>
+
+    <!-- Step 2: shown after registering. EDIT HERE: the link points to the newest GitHub Release. -->
+    <div id="downloads">
+      <a class="btn" href="https://github.com/DeepHMS/FLEXploDIA/releases/latest/download/FLEXploDIA-Setup-1.0.0.exe">Download for Windows (.exe)</a>
+      <a class="btn ghost" href="https://flexplodia.flexiverse.space/">Use the web version</a>
+      <div class="soon">Thank you for registering. macOS and Linux versions are coming soon.</div>
+    </div>
+  </section>
+
+  <h3>Install in three steps</h3>
+  <ol>
+    <li>Double-click <b>FLEXploDIA-Setup-1.0.0.exe</b>.</li>
+    <li>Click <b>Next</b>, then <b>Install</b>, then <b>Finish</b>. No administrator rights are needed.</li>
+    <li>FLEXploDIA opens in your web browser. Later, start it from the desktop icon or the Start menu.</li>
+  </ol>
+  <p>Keep the small FLEXploDIA window open while you work. Close it, or click <b>Quit FLEXploDIA</b> at the top of the page, to stop the program.</p>
+
+  <div class="note">
+    <b>If Windows shows "Windows protected your PC":</b> click <b>More info</b>, then <b>Run anyway</b>.
+    On hospital or company computers, security software may block new programs; ask your IT team to allow the file using the details below.
+  </div>
+
+  <h3>System requirements</h3>
+  <ul>
+    <li>Windows 10 or 11, 64-bit</li>
+    <li>8 GB RAM (16 GB recommended for very large spectral libraries)</li>
+    <li>2 GB free disk space</li>
+    <li>A current web browser (Chrome, Edge or Firefox)</li>
+  </ul>
+
+  <h3>Information for IT teams</h3>
+  <table>
+    <tr><td>File</td><td>FLEXploDIA-Setup-1.0.0.exe</td></tr>
+    <!-- EDIT HERE: replace with the hash of the file you upload: certutil -hashfile FLEXploDIA-Setup-1.0.0.exe SHA256 -->
+    <tr><td>SHA-256</td><td><code>1dc350ff32a2bd4fa92635c04fc8f847efb7a7d1e45073e10d8559fea41e7ff3</code></td></tr>
+    <tr><td>Installs to</td><td>%LOCALAPPDATA%\Programs\FLEXploDIA (per user, no admin rights)</td></tr>
+    <tr><td>Network</td><td>Runs a local server on 127.0.0.1 only; no usage data is sent; data never leaves the computer</td></tr>
+    <tr><td>Silent install</td><td><code>FLEXploDIA-Setup-1.0.0.exe /VERYSILENT</code></td></tr>
+    <tr><td>Uninstall</td><td>Settings, Apps, FLEXploDIA, Uninstall</td></tr>
+  </table>
+
+  <h3>How to cite</h3>
+  <p>Biswas D. <i>et al.</i> FLEXploDIA: Peptidoform Exploration of Spectral Libraries Enables Protein-Focused dia-PASEF Method Design and Validation. <i>bioRxiv</i> (2026).
+     <a href="https://www.biorxiv.org/content/10.64898/2026.12.03.770569v1.full.pdf">Read the preprint</a>.</p>
+
+  <h3>Tutorials and support</h3>
+  <p><a href="FLEXploDIA_Tutorial.pdf">Read the FLEXploDIA tutorial (PDF)</a></p>
+  <p>Documentation and examples: <a href="https://github.com/DeepHMS/FLEXploDIA">github.com/DeepHMS/FLEXploDIA</a>.<br>
+     Questions or problems: <a href="mailto:Deeptarup.Biswas@childrens.harvard.edu">Deeptarup.Biswas@childrens.harvard.edu</a></p>
+
+  <footer>
+    Copyright &copy; 2026. All rights reserved. FLEXploDIA is provided for academic research use.<br>
+    Developed by the Steen2 Lab, Boston Children's Hospital.
+  </footer>
+</main>
+
+<script>
+  // EDIT HERE: paste the Web app URL from Google Apps Script (step 2 of the set-up).
+  const SHEET_URL = "PASTE_YOUR_APPS_SCRIPT_WEB_APP_URL_HERE";
+  const VERSION = "1.0.0";
+
+  const form = document.getElementById("reg");
+  const msg = document.getElementById("msg");
+  const btn = document.getElementById("regbtn");
+  const downloads = document.getElementById("downloads");
+
+  function showDownloads() { form.style.display = "none"; downloads.style.display = "block"; }
+
+  // A visitor who already registered in this browser goes straight to the download.
+  try { if (localStorage.getItem("flexplodia_registered") === VERSION) showDownloads(); } catch (e) {}
+
+  form.addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    const f = new FormData(form);
+    const name = (f.get("name") || "").trim(), email = (f.get("email") || "").trim();
+    const org = ((f.get("institution") || "") + (f.get("company") || "")).trim();
+    if (!name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || !org || !f.get("consent")) {
+      msg.textContent = "Please fill in your name, a valid email, an institution or company, and tick the box.";
+      msg.style.color = "#b91c1c";
+      return;
+    }
+    if (f.get("website")) { showDownloads(); return; }   // filled only by bots: not recorded
+    btn.disabled = true; btn.textContent = "Saving...";
+    f.delete("website"); f.delete("consent");
+    f.append("version", VERSION);
+    f.append("page", location.href);
+    try {
+      // "no-cors": Google answers through a redirect the browser may not show us; the row is still saved.
+      await fetch(SHEET_URL, { method: "POST", mode: "no-cors", body: f });
+    } catch (e) { /* offline or blocked: still let them download */ }
+    try { localStorage.setItem("flexplodia_registered", VERSION); } catch (e) {}
+    showDownloads();
+  });
+</script>
+</body>
+</html>
