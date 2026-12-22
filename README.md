@@ -7,7 +7,7 @@
 <!-- Replace the src path below with your actual uploaded GIF URL or local repo path -->
 <img src="FLEXploDIA_Final.gif" alt="FLEXploDIA Interface Demo" width="700" style="margin-top: 15px; margin-bottom: 25px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.2);">
 
-[![Try it online](https://img.shields.io/badge/Try%20it-online-blue)](https://flexplodia.flexiverse.space/) [![Backup link](https://img.shields.io/badge/Online-backup%20link-lightgrey)](https://deepbiswas-flexplodia.hf.space/) [![Preprint](https://img.shields.io/badge/Preprint-bioRxiv-b31b1b)](https://www.biorxiv.org/content/10.64898/2026.12.03.770569v1.full.pdf) [![Tutorial](https://img.shields.io/badge/Tutorial-PDF-orange)](https://github.com/DeepHMS/FLEXploDIA/blob/main/docs/FLEXploDIA_Tutorial.pdf) [![Desktop version](https://img.shields.io/badge/Desktop-Download%20for%20Windows-brightgreen)](https://deephms.github.io/FLEXploDIA/)
+[![Try it online](https://img.shields.io/badge/Try%20it-online-blue)](https://flexplodia.flexiverses.space/) [![Backup link](https://img.shields.io/badge/Online-backup%20link-lightgrey)](https://deepbiswas-flexplodia.hf.space/) [![Preprint](https://img.shields.io/badge/Preprint-bioRxiv-b31b1b)](https://www.biorxiv.org/content/10.64898/2026.12.03.770569v1.full.pdf) [![Tutorial](https://img.shields.io/badge/Tutorial-PDF-orange)](https://github.com/DeepHMS/FLEXploDIA/blob/main/docs/FLEXploDIA_Tutorial.pdf) [![Desktop version](https://img.shields.io/badge/Desktop-Download%20for%20Windows-brightgreen)](https://deephms.github.io/FLEXploDIA/)
 
 </div>
 
@@ -15,7 +15,7 @@
 
 ## Click a link below to access FLEXploDIA v1.0.0
 
-**▶ [Main link: flexplodia.flexiverse.space](https://flexplodia.flexiverse.space/)**
+**▶ [Main link: flexplodia.flexiverses.space](https://flexplodia.flexiverses.com/)**
 
 **▶ [Backup link: deepbiswas-flexplodia.hf.space](https://deepbiswas-flexplodia.hf.space/)** (use this if the main link does not open on your hospital or institute network)
 
