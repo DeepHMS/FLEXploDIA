@@ -13,7 +13,7 @@
 
 ---
 
-## Click a link below to access FLEXploDIA v1.0.0
+## Click a link below to access FLEXploDIA v1.4.0
 
 **▶ [Main link: flexplodia.flexiverses.space](https://flexplodia.flexiverses.com/)**
 
@@ -34,7 +34,7 @@ the method predicted.
 
 ### 📊 Library Explorer
 
-Load a spectral library and see what is actually in it. **Eleven interactive views** cover the precursor *m/z*, ion-mobility, and retention-time distributions, how library intensity relates to each of them, the charge-state breakdown, a rotatable **3D ion cloud** (ion mobility × *m/z* × retention time), and a **b/y fragment-ion coverage plot**. You can look at the whole library or narrow to a single protein, with sequence coverage drawn for it — supply a FASTA or let FLEXploDIA fetch the sequence from UniProt. Headline precursor, peptide, and protein counts are computed by **streaming the entire file** rather than sampling it, so they are exact even on a multi-gigabyte library, while the scatter plots draw a representative sample to stay responsive. The retention-time axis is labelled with the scale the library is genuinely on, so indexed retention time is never silently presented as minutes.
+Load a spectral library and see what is actually in it. **Eleven interactive views** cover the precursor *m/z*, ion-mobility, and retention-time distributions, how library intensity relates to each of them, the charge-state breakdown, a rotatable **3D ion cloud** (ion mobility × *m/z* × retention time), and a **b/y fragment-ion coverage plot**. You can look at the whole library or narrow to a single protein, with sequence coverage drawn for it from the FASTA you supply. Headline precursor, peptide, and protein counts are computed by **streaming the entire file** rather than sampling it, so they are exact even on a multi-gigabyte library, while the scatter plots draw a representative sample to stay responsive. The retention-time axis is labelled with the scale the library is genuinely on, so indexed retention time is never silently presented as minutes.
 
 <div align="center">
 <img src="FLEXploDIA_01.png" alt="Library Explorer View" width="800" style="margin-top: 15px; margin-bottom: 25px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.2);">
@@ -99,7 +99,7 @@ GitHub and the tutorial.
 
 1. Go to the **[FLEXploDIA download page](https://deephms.github.io/FLEXploDIA/)**, enter your name, email and institution or
    company, and click **Download for Windows**.
-2. Double-click **FLEXploDIA-Setup-1.0.0.exe**, then click **Next**, **Install** and **Finish**.
+2. Double-click **FLEXploDIA-Setup-1.4.0.exe**, then click **Next**, **Install** and **Finish**.
    No administrator rights and no Python installation are needed.
 3. FLEXploDIA opens in your web browser. Later, start it from the desktop icon or the Start menu.
 
@@ -216,8 +216,10 @@ The two retention-time columns are named explicitly because they are **not inter
 - `NormalizedRetentionTime` — indexed retention time (iRT), which runs **negative** and is
   **not minutes**
 
-A DIA-NN `report-lib` carries only indexed retention time, so the Optimizer writes it to the
-normalised column and says so. Plots and tooltips label whichever scale the library is actually
+A DIA-NN `report-lib` has a single `RT` column. The Optimizer reads the whole column first: if
+it goes negative it is indexed retention time and is written to `NormalizedRetentionTime`;
+otherwise it is treated as minutes and written to `AverageExperimentalRetentionTime`. The
+conversion log says which it chose. Plots and tooltips label whichever scale the library is actually
 on, and never present iRT as minutes.
 
 ### The status file
@@ -269,8 +271,8 @@ from a hang.
 ## Data and privacy
 
 **Desktop version:** everything stays on your machine. No library, FASTA or
-result is sent anywhere. The only outbound request FLEXploDIA makes is an optional UniProt
-lookup to fetch a protein sequence for the coverage view when you have not supplied a FASTA.
+result is sent anywhere, and FLEXploDIA makes no internet requests: protein sequences come only
+from the FASTA you upload.
 
 **Online version** — uploads go to a public shared server. Files are held only in the
 container's temporary workspace and are deleted automatically after about 6 hours, and on every
